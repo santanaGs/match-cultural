@@ -1,5 +1,5 @@
 /* Match Cultural service worker: app-shell caching so the PWA opens offline. */
-const VERSION = "mc-v1";
+const VERSION = "mc-v3";
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const TILE_CACHE = `${VERSION}-tiles`;
@@ -65,7 +65,7 @@ self.addEventListener("fetch", (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/swipe/")) {
     event.respondWith(cacheFirst(request, STATIC_CACHE));
     return;
   }

@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { Heart, RotateCcw, X } from "lucide-react";
+import { Heart, Undo2, X } from "lucide-react";
 import { OnboardingHeader } from "@/components/onboarding-header";
-import { CategoryArt } from "@/components/category-art";
 import { CATEGORIES } from "@/lib/data";
 import { useStore } from "@/lib/store";
 import type { Category, CategoryId } from "@/lib/types";
@@ -48,7 +47,13 @@ function SwipeCard({
       initial={{ scale: 0.96, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
     >
-      <CategoryArt category={category.id} className="absolute inset-0 size-full" iconClassName="size-36 -translate-y-10" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={category.photo}
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute inset-0 size-full select-none object-cover"
+      />
       <motion.span
         style={{ opacity: likeOpacity }}
         className="absolute left-5 top-6 rotate-[-12deg] rounded-md border-4 border-green bg-white/90 px-3 py-1 font-display text-3xl text-green"
@@ -61,12 +66,14 @@ function SwipeCard({
       >
         PASSO
       </motion.span>
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-3 pt-16 text-white">
-        <span className="inline-flex h-[31px] items-center rounded-[6px] border border-ink bg-yellow px-6 text-[15px] font-bold text-ink">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 pb-4 pt-24 text-white">
+        <span
+          className={`inline-flex h-[31px] items-center rounded-full px-6 text-[15px] font-bold ${category.chipClass}`}
+        >
           {category.group}
         </span>
-        <p className="mt-3 font-display text-[34px] leading-none">{category.name}</p>
-        <p className="mt-1 text-[18px] font-semibold">{category.description}</p>
+        <p className="mt-2 text-[32px] font-extrabold leading-tight">{category.name}</p>
+        <p className="text-[17px] font-medium">{category.description}</p>
       </div>
     </motion.div>
   );
@@ -123,6 +130,16 @@ export default function GostosPage() {
       />
       <h1 className="mt-4 text-[28px] font-extrabold">Você curte ?</h1>
       <div className="relative mt-3 h-[min(509px,58dvh)] w-full">
+        {/* Next card peeking underneath (also preloads its photo) */}
+        {CATEGORIES[index + 1] && (
+          <div
+            aria-hidden
+            className="absolute inset-x-3 -bottom-2 top-2 overflow-hidden rounded-[14px] bg-ink"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={CATEGORIES[index + 1].photo} alt="" className="size-full object-cover opacity-40" />
+          </div>
+        )}
         <SwipeCard
           key={category.id}
           category={category}
@@ -135,7 +152,7 @@ export default function GostosPage() {
           type="button"
           aria-label="Não curto"
           onClick={() => (flingRef.current ? flingRef.current(false) : decide(false))}
-          className="grid size-[60px] place-items-center rounded-full border-2 border-ink bg-red text-white shadow active:scale-95"
+          className="grid size-[60px] place-items-center rounded-full bg-red text-white shadow-md active:scale-95"
         >
           <X className="size-8" strokeWidth={3} />
         </button>
@@ -144,15 +161,15 @@ export default function GostosPage() {
           aria-label="Voltar ao anterior"
           onClick={undo}
           disabled={index === 0}
-          className="grid size-[60px] place-items-center rounded-full border-2 border-ink bg-yellow text-ink shadow active:scale-95 disabled:opacity-40"
+          className="grid size-[60px] place-items-center rounded-full bg-blue text-white shadow-md active:scale-95 disabled:opacity-40"
         >
-          <RotateCcw className="size-7" strokeWidth={2.5} />
+          <Undo2 className="size-8" strokeWidth={3} />
         </button>
         <button
           type="button"
           aria-label="Curto"
           onClick={() => (flingRef.current ? flingRef.current(true) : decide(true))}
-          className="grid size-[60px] place-items-center rounded-full border-2 border-ink bg-green text-white shadow active:scale-95"
+          className="grid size-[60px] place-items-center rounded-full bg-green text-white shadow-md active:scale-95"
         >
           <Heart className="size-8" fill="currentColor" />
         </button>

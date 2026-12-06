@@ -35,7 +35,7 @@ navegador (`components/gate.tsx`, `use(browser())`), com a Splash como fallback 
 
 ## Imagens pendentes do Figma
 
-As fotos/bitmaps do Figma não puderam ser exportadas (limite do plano do Figma MCP). Estão como placeholders:
-logo isométrico da Splash (`components/logo.tsx`), faixa de ícones da tela Escolha, fotos dos cards de gosto e
-dos eventos (`components/category-art.tsx`) e avatares (iniciais). Para trocar, exporte do Figma para `public/`
+As fotos dos cards de gosto (swipe) já vêm do Figma (`public/swipe/`). Ainda estão como placeholders:
+logo isométrico da Splash (`components/logo.tsx`), faixa de ícones da tela Escolha, fotos dos eventos
+(`components/category-art.tsx`) e avatares (iniciais). Para trocar, exporte do Figma para `public/`
 e substitua nesses componentes.

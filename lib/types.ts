@@ -17,7 +17,10 @@ export interface Category {
   /** Short label shown on the swipe card chip (e.g. "Palco") */
   group: string;
   description: string;
-  color: string;
+  /** Tailwind classes for the chip on the swipe card */
+  chipClass: string;
+  /** Photo from the Figma swipe cards (public/swipe) */
+  photo: string;
 }
 
 export interface GeoPoint {

@@ -5,41 +5,47 @@ import type {
   GeoPoint,
 } from "./types";
 
+/** Swipe cards, in the order of the Figma prototype ("1 de 5" = Samba e Pagode). */
 export const CATEGORIES: Category[] = [
-  {
-    id: "teatro",
-    name: "Teatro",
-    group: "Palco",
-    description: "Peças, musicais e espetáculos.",
-    color: "#e30613",
-  },
   {
     id: "samba",
     name: "Samba e Pagode",
     group: "Música",
     description: "Rodas de samba, shows e festas.",
-    color: "#0fa04b",
+    chipClass: "bg-blue text-ink",
+    photo: "/swipe/samba.jpg",
+  },
+  {
+    id: "teatro",
+    name: "Teatro",
+    group: "Palco",
+    description: "Peças, musicais e espetáculos.",
+    chipClass: "bg-green text-ink",
+    photo: "/swipe/teatro.jpg",
   },
   {
     id: "exposicao",
-    name: "Exposição",
-    group: "Arte",
-    description: "Fotografia, pintura e arte urbana.",
-    color: "#05aeef",
+    name: "Exposições",
+    group: "Artes",
+    description: "Museus, galerias e mostras.",
+    chipClass: "bg-orange text-white",
+    photo: "/swipe/exposicao.jpg",
+  },
+  {
+    id: "cinema",
+    name: "Cinema",
+    group: "Telona",
+    description: "Sessões e mostras de filmes.",
+    chipClass: "bg-yellow text-ink",
+    photo: "/swipe/cinema.jpg",
   },
   {
     id: "standup",
     name: "Stand-up",
     group: "Comédia",
     description: "Shows de humor e improviso.",
-    color: "#ff6a1a",
-  },
-  {
-    id: "musica",
-    name: "Música ao vivo",
-    group: "Música",
-    description: "Instrumental, MPB, choro e jazz.",
-    color: "#ffc20e",
+    chipClass: "bg-red text-white",
+    photo: "/swipe/standup.jpg",
   },
 ];
 
