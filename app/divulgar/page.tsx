@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Eye, Pencil, Send, Users } from "lucide-react";
+import { Eye, Pencil, Send, Star, Users } from "lucide-react";
 import { DateBadge, MeAvatar, Screen } from "@/components/app";
 import { ButtonLink, Title, VerifiedTag } from "@/components/ui";
+import { scoreLabel, summarize, useOwnReviews, type ReviewSummary } from "@/lib/reviews";
 import { useOwnEvents, useStore } from "@/lib/store";
 import type { CultureEvent } from "@/lib/types";
 import { WEEKDAYS_SHORT, dayBadge, fullDate, shareEvent, whenLabel } from "@/lib/utils";
@@ -22,7 +23,7 @@ function Metric({ icon, value, label }: { icon: React.ReactNode; value: number; 
   );
 }
 
-function OwnEventCard({ event }: { event: CultureEvent }) {
+function OwnEventCard({ event, reviews }: { event: CultureEvent; reviews: ReviewSummary }) {
   const router = useRouter();
   const cancelOwnEvent = useStore((s) => s.cancelOwnEvent);
   const countShare = useStore((s) => s.countShare);
@@ -91,6 +92,18 @@ function OwnEventCard({ event }: { event: CultureEvent }) {
         <Metric icon={<Users className="size-7 text-green" />} value={m.confirmed} label="Confirmados" />
         <Metric icon={<Send className="size-6 text-orange" fill="currentColor" />} value={m.shares} label="Compartilharam" />
       </div>
+      <Link
+        href={`/divulgar/avaliacoes/${event.id}`}
+        className="mb-2 flex h-[30px] items-center justify-between rounded-[6px] border border-line bg-cream px-3 text-[14px] font-bold"
+      >
+        <span className="flex items-center gap-1.5">
+          <Star className="size-4 text-yellow" fill="currentColor" aria-hidden />
+          {reviews.count
+            ? `${scoreLabel(reviews.average)} · ${reviews.count} ${reviews.count === 1 ? "avaliação" : "avaliações"}`
+            : "Sem avaliações ainda"}
+        </span>
+        <span>Ver avaliações &gt;</span>
+      </Link>
       <div className="grid grid-cols-[149fr_183fr] gap-1.5">
         {confirming ? (
           <button type="button" className={`${btn} bg-red text-white`} onClick={() => cancelOwnEvent(event.id)}>
@@ -117,6 +130,7 @@ function OwnEventCard({ event }: { event: CultureEvent }) {
 }
 
 export default function DivulgarPage() {
+  const reviews = useOwnReviews();
   const events = useOwnEvents().sort(
     (a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime(),
   );
@@ -129,7 +143,7 @@ export default function DivulgarPage() {
       <ul className="mt-4 flex flex-col gap-4">
         {events.map((e) => (
           <li key={e.id}>
-            <OwnEventCard event={e} />
+            <OwnEventCard event={e} reviews={summarize(reviews.filter((r) => r.eventId === e.id))} />
           </li>
         ))}
       </ul>

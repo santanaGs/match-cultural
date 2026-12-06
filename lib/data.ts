@@ -3,6 +3,7 @@ import type {
   Conversation,
   CultureEvent,
   GeoPoint,
+  Review,
 } from "./types";
 
 /** Swipe cards, in the order of the Figma prototype ("1 de 5" = Samba e Pagode). */
@@ -248,11 +249,25 @@ export function seedEvents(): CultureEvent[] {
       price: 0,
       verified: true,
       description: "Edição passada da roda de samba.",
+      seriesOf: "roda-samba",
     },
   ];
 }
 
 export const PAST_ATTENDED = ["roda-samba-passada"];
+
+/** Reviews left by people who went to past editions of the divulgador's events. */
+export function seedReviews(): Review[] {
+  const ago = (days: number) => atOffset(-days, 22);
+  return [
+    { id: "r1", eventId: "roda-samba", author: "Ana Souza", score: 5, comment: "Clima incrível e músicos ótimos. Volto sábado que vem!", at: ago(5) },
+    { id: "r2", eventId: "roda-samba", author: "João Pedro", score: 4, comment: "Muito bom, mas faltou lugar pra sentar.", at: ago(5) },
+    { id: "r3", eventId: "roda-samba", author: "Carla Mendes", score: 5, comment: "Melhor roda de samba da região!", at: ago(12) },
+    { id: "r4", eventId: "roda-samba", author: "Bruno Lima", score: 5, comment: "", at: ago(12) },
+    { id: "r5", eventId: "roda-samba", author: "Visitante", score: 3, comment: "Som um pouco alto, mas a energia é ótima.", at: ago(19) },
+    { id: "r6", eventId: "roda-samba", author: "Patrícia Alves", score: 4, comment: "Organização nota 10, só começou um pouco atrasado.", at: ago(26) },
+  ];
+}
 
 function timeAgo(hour: number, minute: number, daysAgo = 0): string {
   const d = new Date();

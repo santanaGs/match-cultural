@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Variant = "green" | "blue" | "red" | "peach" | "white" | "ghost";
@@ -219,6 +219,35 @@ export function Chip({
     >
       {children}
     </button>
+  );
+}
+
+/** Read-only 1–5 star row (yellow, as on the "Avaliar evento" screen) */
+export function Stars({
+  score,
+  size = "size-4",
+  className,
+}: {
+  score: number;
+  size?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      role="img"
+      aria-label={`Nota ${score.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} de 5`}
+      className={cn("inline-flex items-center gap-0.5", className)}
+    >
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star
+          key={i}
+          aria-hidden
+          className={cn(size, "text-yellow")}
+          strokeWidth={2}
+          fill={i < Math.round(score) ? "currentColor" : "none"}
+        />
+      ))}
+    </span>
   );
 }
 

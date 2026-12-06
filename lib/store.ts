@@ -175,7 +175,16 @@ export const useStore = create<State>()(
         }),
 
       rate: (eventId, rating) =>
-        set((s) => ({ ratings: { ...s.ratings, [eventId]: rating } })),
+        set((s) => ({
+          ratings: {
+            ...s.ratings,
+            [eventId]: {
+              ...rating,
+              author: s.user?.name ?? "Visitante",
+              at: new Date().toISOString(),
+            },
+          },
+        })),
 
       report: (eventId, reason, details) =>
         set((s) => ({

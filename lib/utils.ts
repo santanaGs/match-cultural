@@ -70,6 +70,15 @@ export function clockLabel(iso: string) {
   return ddmm(iso);
 }
 
+/** "hoje", "ontem", "há 5 dias" or "03/11/2026" */
+export function agoLabel(iso: string) {
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  if (days <= 0) return "hoje";
+  if (days === 1) return "ontem";
+  if (days < 30) return `há ${days} dias`;
+  return new Date(iso).toLocaleDateString("pt-BR");
+}
+
 export function priceLabel(price: number) {
   return price === 0 ? "Gratuito" : `R$ ${price.toLocaleString("pt-BR")}`;
 }

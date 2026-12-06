@@ -49,6 +49,8 @@ export interface CultureEvent {
   weekday?: number;
   itinerant?: boolean;
   photos?: string[];
+  /** For past editions of a recurring event: id of the current event */
+  seriesOf?: string;
   /** Set for events created by the logged-in divulgador */
   ownerEmail?: string;
   metrics?: { views: number; confirmed: number; shares: number };
@@ -94,4 +96,18 @@ export interface User {
 export interface Rating {
   score: number;
   comment: string;
+  /** Who rated and when (filled in by the store) */
+  author?: string;
+  at?: string;
+}
+
+/** A review shown to the divulgador, from someone who attended the event. */
+export interface Review {
+  id: string;
+  /** Event (or recurring series) the review belongs to */
+  eventId: string;
+  author: string;
+  score: number;
+  comment: string;
+  at: string;
 }

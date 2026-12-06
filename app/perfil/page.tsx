@@ -66,6 +66,7 @@ export default function PerfilPage() {
           <>
             <Row href="/divulgar">Meus eventos</Row>
             <Row href="/divulgar/novo">Divulgar novo evento</Row>
+            <Row href="/divulgar/avaliacoes">Avaliações dos eventos</Row>
           </>
         ) : (
           <>

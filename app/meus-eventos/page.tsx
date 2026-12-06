@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Send, Star } from "lucide-react";
+import { Send } from "lucide-react";
 import { EventCard, Screen, TopBar } from "@/components/app";
-import { Title } from "@/components/ui";
+import { Stars, Title } from "@/components/ui";
 import { useAllEvents, useStore } from "@/lib/store";
 import type { CultureEvent } from "@/lib/types";
 import { isPast, shareEvent } from "@/lib/utils";
@@ -85,14 +85,7 @@ export default function MeusEventosPage() {
                 footer={
                   rating ? (
                     <p className="flex items-center gap-1 pl-[84px] text-[15px] font-bold">
-                      Sua nota:
-                      {Array.from({ length: 5 }, (_, i) => (
-                        <Star
-                          key={i}
-                          className="size-4 text-yellow"
-                          fill={i < rating.score ? "currentColor" : "none"}
-                        />
-                      ))}
+                      Sua nota: <Stars score={rating.score} />
                     </p>
                   ) : (
                     <Link

@@ -247,7 +247,7 @@ export function BottomNav() {
 
   if (role === "divulgador") {
     const isNew = pathname.startsWith("/divulgar/novo");
-    const isMine = pathname === "/divulgar";
+    const isMine = pathname === "/divulgar" || pathname.startsWith("/divulgar/avaliacoes");
     return (
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-cream/95 backdrop-blur">
         <div className="mx-auto flex h-[74px] max-w-[430px] items-center justify-between px-8">
