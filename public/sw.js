@@ -1,5 +1,5 @@
 /* Match Cultural service worker: app-shell caching so the PWA opens offline. */
-const VERSION = "mc-v3";
+const VERSION = "mc-v4";
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const TILE_CACHE = `${VERSION}-tiles`;

@@ -35,7 +35,7 @@ export default function ChatPage() {
   }
 
   const [eventName, ...rest] = conversation.contactSubtitle.split(" - ");
-  const mine = role === "divulgador" ? "bg-green text-white" : "bg-blue text-ink";
+  const mine = role === "divulgador" ? "bg-green text-white" : "bg-blue text-on-accent";
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -88,7 +88,7 @@ export default function ChatPage() {
           type="submit"
           className={cn(
             "h-[49px] shrink-0 rounded-[8px] border border-ink px-4 text-[15px] font-semibold",
-            role === "divulgador" ? "bg-green text-ink" : "bg-blue text-ink",
+            role === "divulgador" ? "bg-green text-on-accent" : "bg-blue text-on-accent",
           )}
         >
           Enviar

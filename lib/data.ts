@@ -13,7 +13,7 @@ export const CATEGORIES: Category[] = [
     name: "Samba e Pagode",
     group: "Música",
     description: "Rodas de samba, shows e festas.",
-    chipClass: "bg-blue text-ink",
+    chipClass: "bg-blue text-on-accent",
     photo: "/swipe/samba.jpg",
   },
   {
@@ -21,7 +21,7 @@ export const CATEGORIES: Category[] = [
     name: "Teatro",
     group: "Palco",
     description: "Peças, musicais e espetáculos.",
-    chipClass: "bg-green text-ink",
+    chipClass: "bg-green text-on-accent",
     photo: "/swipe/teatro.jpg",
   },
   {
@@ -37,7 +37,7 @@ export const CATEGORIES: Category[] = [
     name: "Cinema",
     group: "Telona",
     description: "Sessões e mostras de filmes.",
-    chipClass: "bg-yellow text-ink",
+    chipClass: "bg-yellow text-on-accent",
     photo: "/swipe/cinema.jpg",
   },
   {

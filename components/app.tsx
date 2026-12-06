@@ -126,7 +126,7 @@ export function DateBadge({ iso, size = "md" }: { iso: string; size?: "sm" | "md
   return (
     <div
       className={cn(
-        "relative flex shrink-0 flex-col overflow-hidden rounded-[8px] border border-ink/20 bg-white shadow-[0_2px_0_rgba(0,0,0,0.12)]",
+        "relative flex shrink-0 flex-col overflow-hidden rounded-[8px] border border-ink/20 bg-white text-on-accent shadow-[0_2px_0_rgba(0,0,0,0.12)]",
         dims,
       )}
       aria-hidden
@@ -134,7 +134,7 @@ export function DateBadge({ iso, size = "md" }: { iso: string; size?: "sm" | "md
       <div className="relative h-[18%] min-h-3 bg-red">
         <div className="absolute -top-1 left-0 right-0 flex justify-around px-2">
           {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className="h-2.5 w-1 rounded-full bg-ink/80" />
+            <span key={i} className="h-2.5 w-1 rounded-full bg-on-accent/80" />
           ))}
         </div>
       </div>
@@ -251,13 +251,13 @@ export function BottomNav() {
     return (
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-cream/95 backdrop-blur">
         <div className="mx-auto flex h-[74px] max-w-[430px] items-center justify-between px-8">
-          <NavItem href="/divulgar/novo" label="Divulgar evento" active={isNew} activeClass="bg-green text-ink">
+          <NavItem href="/divulgar/novo" label="Divulgar evento" active={isNew} activeClass="bg-green text-on-accent">
             <MapPin className={iconCls} />
           </NavItem>
-          <NavItem href="/divulgar" label="Meus eventos" active={isMine} activeClass="bg-green text-ink">
+          <NavItem href="/divulgar" label="Meus eventos" active={isMine} activeClass="bg-green text-on-accent">
             <CalendarDays className={iconCls} />
           </NavItem>
-          <NavItem href="/mensagens" label="Mensagens" active={isMsgs} activeClass="bg-green text-ink" badge={unread}>
+          <NavItem href="/mensagens" label="Mensagens" active={isMsgs} activeClass="bg-green text-on-accent" badge={unread}>
             <MessageSquareText className={iconCls} />
           </NavItem>
         </div>
@@ -270,13 +270,13 @@ export function BottomNav() {
   return (
     <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-cream/95 backdrop-blur">
       <div className="mx-auto flex h-[74px] max-w-[430px] items-center justify-between px-8">
-        <NavItem href="/eventos" label="Eventos" active={isEvents} activeClass="bg-blue text-ink">
+        <NavItem href="/eventos" label="Eventos" active={isEvents} activeClass="bg-blue text-on-accent">
           <CalendarDays className={iconCls} />
         </NavItem>
-        <NavItem href="/eventos/mapa" label="Mapa de eventos" active={isMap} activeClass="bg-blue text-ink">
+        <NavItem href="/eventos/mapa" label="Mapa de eventos" active={isMap} activeClass="bg-blue text-on-accent">
           <Earth className={iconCls} />
         </NavItem>
-        <NavItem href="/mensagens" label="Mensagens" active={isMsgs} activeClass="bg-blue text-ink" badge={unread}>
+        <NavItem href="/mensagens" label="Mensagens" active={isMsgs} activeClass="bg-blue text-on-accent" badge={unread}>
           <MessageSquareText className={iconCls} />
         </NavItem>
       </div>

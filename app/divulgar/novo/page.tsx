@@ -100,7 +100,7 @@ export default function NovoEventoPage() {
                   )}
                 >
                   <span className={cn("h-3 w-full", draft.weekday === d ? "bg-green" : "bg-red")} />
-                  <span className={cn("grid flex-1 place-items-center", draft.weekday === d ? "bg-green/15" : "bg-white")}>
+                  <span className={cn("grid flex-1 place-items-center", draft.weekday === d ? "bg-green/15" : "bg-surface")}>
                     {WEEKDAYS_SHORT[d]}
                   </span>
                 </button>

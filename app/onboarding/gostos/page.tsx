@@ -134,7 +134,7 @@ export default function GostosPage() {
         {CATEGORIES[index + 1] && (
           <div
             aria-hidden
-            className="absolute inset-x-3 -bottom-2 top-2 overflow-hidden rounded-[14px] bg-ink"
+            className="absolute inset-x-3 -bottom-2 top-2 overflow-hidden rounded-[14px] bg-black"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={CATEGORIES[index + 1].photo} alt="" className="size-full object-cover opacity-40" />

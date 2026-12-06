@@ -3,6 +3,7 @@ import { Lilita_One, Urbanist } from "next/font/google";
 import { Suspense } from "react";
 import { BrowserApp } from "@/components/gate";
 import { SplashView } from "@/components/splash";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const lilita = Lilita_One({
@@ -45,7 +46,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       className={`${lilita.variable} ${urbanist.variable} h-full antialiased`}
+      // The theme script adds/removes the "dark" class before React hydrates
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full bg-cream">
         <Suspense fallback={<SplashView />}>
           <BrowserApp>{children}</BrowserApp>

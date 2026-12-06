@@ -72,7 +72,7 @@ export default function EventoPage() {
               type="button"
               aria-label="Foto anterior"
               onClick={() => setSlide((s) => (s - 1 + photos.length) % photos.length)}
-              className="absolute left-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white/90"
+              className="absolute left-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-on-accent"
             >
               <ChevronLeft className="size-5" />
             </button>
@@ -80,7 +80,7 @@ export default function EventoPage() {
               type="button"
               aria-label="Próxima foto"
               onClick={() => setSlide((s) => (s + 1) % photos.length)}
-              className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white/90"
+              className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-on-accent"
             >
               <ChevronRight className="size-5" />
             </button>

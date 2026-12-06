@@ -25,12 +25,12 @@ export default function ProntoPage() {
         <div className="flex flex-wrap gap-2 px-3">
           {liked.length ? (
             liked.map((c) => (
-              <span key={c.id} className="rounded-[6px] border border-ink bg-yellow px-3 py-1 text-[15px] font-bold text-ink">
+              <span key={c.id} className="rounded-[6px] border border-ink bg-yellow px-3 py-1 text-[15px] font-bold text-on-accent">
                 {c.name}
               </span>
             ))
           ) : (
-            <span className="rounded-[6px] border border-ink bg-white px-3 py-1 text-[15px] font-bold text-ink">
+            <span className="rounded-[6px] border border-ink bg-surface px-3 py-1 text-[15px] font-bold text-ink">
               Vamos te mostrar de tudo um pouco
             </span>
           )}

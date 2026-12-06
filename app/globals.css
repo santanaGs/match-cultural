@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: variant follows the .dark class on <html> (set by the theme toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-cream: #fdf5dc;
   --color-surface: #ffffff;
@@ -14,11 +17,34 @@
   --color-orange: #ff6a1a;
   --color-yellow: #ffc20e;
   --color-peach: #ffa477;
+  --color-sand: #e9e2d0;
+  /* Text on bright accent backgrounds (yellow, blue, green…): dark in both themes */
+  --color-on-accent: #2b1a0e;
 
   --font-display: var(--font-lilita), "Lilita One", system-ui, sans-serif;
   --font-sans: var(--font-urbanist), "Urbanist", system-ui, sans-serif;
 
   --radius-card: 10px;
+}
+
+/* Modo escuro: same design system, warm dark browns instead of cream */
+.dark {
+  color-scheme: dark;
+  --color-cream: #1b130d;
+  --color-surface: #2a1f17;
+  --color-line: #47372a;
+  --color-ink: #f7ecd3;
+  --color-ink-soft: #c7b8a2;
+  --color-muted: #8f8272;
+  --color-green-soft: #2f5c41;
+  --color-sand: #3b2e24;
+}
+
+@layer base {
+  /* Elements on accent backgrounds inherit dark text unless a utility says otherwise */
+  .dark :where(.bg-yellow, .bg-blue, .bg-peach, .bg-white, .bg-white\/90) {
+    color: var(--color-on-accent);
+  }
 }
 
 html,
@@ -94,5 +120,10 @@ body {
   isolation: isolate;
   z-index: 0;
   font-family: inherit;
-  background: #e9e2d0;
+  background: var(--color-sand);
+}
+
+/* Dark map tiles (keeps the OSM data, flips the light background) */
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
 }

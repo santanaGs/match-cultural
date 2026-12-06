@@ -134,7 +134,7 @@ function FotosValorForm() {
                   type="button"
                   aria-label={`Remover foto ${i + 1}`}
                   onClick={() => setPhotos((p) => p.filter((_, j) => j !== i))}
-                  className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-white/90"
+                  className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-white/90 text-on-accent"
                 >
                   <X className="size-4" />
                 </button>

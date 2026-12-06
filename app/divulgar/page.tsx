@@ -82,7 +82,7 @@ function OwnEventCard({ event, reviews }: { event: CultureEvent; reviews: Review
         {event.verified ? (
           <VerifiedTag compact={false} />
         ) : (
-          <span className="flex h-7 items-center justify-center rounded-[6px] border border-ink/60 bg-[#e9e2d0] text-[14px] font-bold">
+          <span className="flex h-7 items-center justify-center rounded-[6px] border border-ink/60 bg-sand text-[14px] font-bold">
             Em análise
           </span>
         )}

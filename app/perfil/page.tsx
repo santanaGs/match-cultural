@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BadgeCheck } from "lucide-react";
 import { Avatar, Screen } from "@/components/app";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui";
 import { CATEGORIES } from "@/lib/data";
 import { useStore } from "@/lib/store";
@@ -77,6 +78,7 @@ export default function PerfilPage() {
             <Row href="/meus-eventos">Meus eventos</Row>
           </>
         )}
+        <ThemeToggle />
         <Link href="/escolha" className="text-center text-[15px] font-bold underline">
           Trocar modo ({divulgador ? "curtir eventos" : "divulgar eventos"})
         </Link>

@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
   green: "bg-green text-white border-green",
   blue: "bg-blue text-white border-blue",
   red: "bg-red text-white border-red",
-  peach: "bg-peach text-ink border-peach",
+  peach: "bg-peach text-on-accent border-peach",
   white: "bg-surface text-ink border-line",
   ghost: "bg-transparent text-ink border-transparent",
 };
@@ -97,13 +97,13 @@ export function Title({ children, className }: { children: ReactNode; className?
 type TagTone = "yellow" | "green" | "orange" | "blue" | "lilac" | "gray" | "teal";
 
 const tagTones: Record<TagTone, string> = {
-  yellow: "bg-yellow text-ink",
+  yellow: "bg-yellow text-on-accent",
   green: "bg-green text-white",
   orange: "bg-orange text-white",
-  blue: "bg-blue text-ink",
-  lilac: "bg-[#c9b6f2] text-ink",
-  teal: "bg-[#7fd1c2] text-ink",
-  gray: "bg-[#e9e2d0] text-ink",
+  blue: "bg-blue text-on-accent",
+  lilac: "bg-[#c9b6f2] text-on-accent",
+  teal: "bg-[#7fd1c2] text-on-accent",
+  gray: "bg-sand text-ink",
 };
 
 export function Tag({
@@ -132,7 +132,7 @@ export function VerifiedTag({ compact = true }: { compact?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center gap-1 rounded-[6px] border border-ink/70 bg-blue px-1.5 text-ink",
+        "inline-flex h-7 items-center gap-1 rounded-[6px] border border-ink/70 bg-blue px-1.5 text-on-accent",
         compact ? "text-[10px] leading-[1.05] font-bold" : "text-[14px] font-semibold px-3",
       )}
     >
@@ -216,7 +216,7 @@ export function Chip({
       aria-pressed={active}
       className={cn(
         "flex h-[33px] items-center justify-center gap-1.5 rounded-[8px] border px-3 text-[15px] font-bold leading-none transition",
-        active ? "border-ink bg-blue text-ink" : "border-line bg-surface text-ink",
+        active ? "border-ink bg-blue text-on-accent" : "border-line bg-surface text-ink",
         className,
       )}
       {...props}

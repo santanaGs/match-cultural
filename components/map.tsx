@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 export const EventMap = dynamic(() => import("./leaflet-map"), {
   ssr: false,
   loading: () => (
-    <div className="grid size-full place-items-center bg-[#e9e2d0] text-[14px] font-semibold text-ink-soft">
+    <div className="grid size-full place-items-center bg-sand text-[14px] font-semibold text-ink-soft">
       Carregando mapa…
     </div>
   ),
