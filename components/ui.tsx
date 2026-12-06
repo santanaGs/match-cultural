@@ -165,12 +165,15 @@ export function Segmented<T extends string>({
   options,
   className,
   size = "md",
+  itemClassName,
 }: {
   value: T;
   onChange: (v: T) => void;
   options: { value: T; label: ReactNode }[];
   className?: string;
   size?: "sm" | "md";
+  /** Extra classes for each option button */
+  itemClassName?: string;
 }) {
   return (
     <div role="radiogroup" className={cn("flex gap-2", className)}>
@@ -189,6 +192,7 @@ export function Segmented<T extends string>({
               active
                 ? "border-ink bg-green text-white"
                 : "border-line bg-surface text-ink",
+              itemClassName,
             )}
           >
             {o.label}

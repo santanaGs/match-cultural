@@ -30,6 +30,7 @@ export default function ValorPage() {
       </p>
       <Segmented<PriceMode>
         className="mt-4"
+        itemClassName="whitespace-nowrap px-1 text-[length:clamp(13px,3.9vw,16px)]"
         value={prefs.priceMode}
         onChange={(v) => setPrefs({ priceMode: v })}
         options={[

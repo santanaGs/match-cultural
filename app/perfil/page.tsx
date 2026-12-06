@@ -12,9 +12,10 @@ function Row({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="flex h-[49px] items-center rounded-[8px] border border-line bg-surface px-6 text-[20px] font-bold"
+      className="flex h-[49px] items-center justify-between gap-3 rounded-[8px] border border-line bg-surface px-6 text-[20px] font-bold"
     >
-      {children} &gt;
+      <span className="truncate">{children}</span>
+      <span aria-hidden>&gt;</span>
     </Link>
   );
 }
